@@ -568,53 +568,76 @@ body {
     }
 
     .planet-panel {
-        left: 5px !important;
-        right: 5px !important;
-        bottom: 5px !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: 10px !important;
         top: auto !important;
-        transform: translateY(-120%) !important;
+        transform: translateX(-50%) translateY(-120%) !important;
         width: auto !important;
-        max-width: 100px !important;
-        padding: 4px 5px !important;
-        max-height: 10vh !important;
+        min-width: 150px !important;
+        max-width: 200px !important;
+        padding: 10px 12px !important;
+        max-height: 40vh !important;
         overflow-y: auto !important;
-        border-radius: 4px !important;
+        border-radius: 8px !important;
     }
 
     .planet-panel.active {
-        transform: translateY(0) !important;
+        transform: translateX(-50%) translateY(0) !important;
     }
 
     .planet-panel h2 {
-        font-size: 8px !important;
-        margin-bottom: 0px !important;
-        letter-spacing: 0px !important;
+        font-size: 14px !important;
+        margin-bottom: 2px !important;
+        letter-spacing: 1px !important;
     }
 
     .planet-panel .planet-icon {
-        width: 12px !important;
-        height: 12px !important;
-        margin-bottom: 2px !important;
+        width: 24px !important;
+        height: 24px !important;
+        margin-bottom: 4px !important;
     }
 
     .planet-panel .type {
-        display: none !important;
+        display: block !important;
+        font-size: 7px !important;
+        margin-bottom: 6px !important;
+        letter-spacing: 1px !important;
     }
 
     .planet-panel .stats {
-        display: none !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4px !important;
+        padding: 8px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .planet-panel .stat {
+        padding: 4px !important;
+        text-align: center !important;
+    }
+
+    .planet-panel .stat-value {
+        font-size: 10px !important;
+    }
+
+    .planet-panel .stat-label {
+        font-size: 6px !important;
     }
 
     .planet-panel .description {
-        display: none !important;
+        display: block !important;
+        font-size: 9px !important;
+        line-height: 1.3 !important;
     }
 
     .planet-panel .close-btn {
-        width: 12px !important;
-        height: 12px !important;
-        font-size: 8px !important;
-        top: 2px !important;
-        right: 2px !important;
+        width: 18px !important;
+        height: 18px !important;
+        font-size: 12px !important;
+        top: 4px !important;
+        right: 4px !important;
         padding: 0 !important;
     }
 }
