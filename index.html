@@ -17,7 +17,12 @@
         <div class="nav-left">
             <div class="logo" onclick="focusOnPlanet('sun')">SOLAR<span>.</span>SYS</div>
         </div>
-        <div class="menu nav-right">
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="menu nav-right" id="navRight">
             <a href="#" onclick="focusOnPlanet('mercury')" class="planet-nav-item" data-planet="mercury">Mercury</a>
             <a href="#" onclick="focusOnPlanet('venus')" class="planet-nav-item" data-planet="venus">Venus</a>
             <a href="#" onclick="focusOnPlanet('earth')" class="planet-nav-item" data-planet="earth">Earth</a>

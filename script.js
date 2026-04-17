@@ -273,14 +273,14 @@ function createPlanet(data, size, hasRings = false, ringInner = 0, ringOuter = 0
 
 // Planet positions and sizes
 const planetConfigs = [
-    { key: 'sun', x: 0, y: 0, z: 0, size: 12, isSun: true },
-    { key: 'mercury', x: 35, y: 0, z: 0, size: 1.4 },
-    { key: 'venus', x: 55, y: 0, z: 0, size: 2.0 },
-    { key: 'earth', x: 80, y: 0, z: 0, size: 2.2 },
-    { key: 'mars', x: 105, y: 0, z: 0, size: 1.7, skipCreation: true },
-    { key: 'jupiter', x: 150, y: 0, z: 0, size: 7, isGas: true, skipCreation: true },
-    { key: 'saturn', x: 200, y: 0, z: 0, size: 6, hasRings: true, ringInner: 9, ringOuter: 16 },
-    { key: 'uranus', x: 245, y: 0, z: 0, size: 4, isIce: true },
+    { key: 'sun', x: 0, y: 0, z: 0, size: 20, isSun: true },
+    { key: 'mercury', x: 45, y: 0, z: 0, size: 2.2 },
+    { key: 'venus', x: 70, y: 0, z: 0, size: 3.2 },
+    { key: 'earth', x: 100, y: 0, z: 0, size: 3.5 },
+    { key: 'mars', x: 130, y: 0, z: 0, size: 2.8, skipCreation: true },
+    { key: 'jupiter', x: 190, y: 0, z: 0, size: 11, isGas: true, skipCreation: true },
+    { key: 'saturn', x: 260, y: 0, z: 0, size: 9, hasRings: true, ringInner: 12, ringOuter: 22 },
+    { key: 'uranus', x: 310, y: 0, z: 0, size: 6, isIce: true },
 ];
 
 const planets = [];
@@ -474,6 +474,31 @@ function closePanel() {
 }
 
 document.getElementById('closeBtn').addEventListener('click', closePanel);
+
+// Mobile menu toggle
+const menuToggle = document.getElementById('menuToggle');
+const navRight = document.getElementById('navRight');
+
+menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('active');
+    navRight.classList.toggle('active');
+});
+
+// Close menu when clicking a planet link
+navRight.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navRight.classList.remove('active');
+    });
+});
+
+// Close mobile menu when clicking on canvas
+document.getElementById('canvas-container').addEventListener('click', () => {
+    if (navRight.classList.contains('active')) {
+        menuToggle.classList.remove('active');
+        navRight.classList.remove('active');
+    }
+});
 
 // Mouse move handler
 document.addEventListener('mousemove', (event) => {

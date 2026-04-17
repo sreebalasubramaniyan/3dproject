@@ -465,3 +465,128 @@ body {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 200;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 2px;
+    background: #00f0ff;
+    transition: all 0.3s;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+    .nav-right {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background: rgba(0, 10, 20, 0.98);
+        flex-direction: column;
+        justify-content: center;
+        padding: 40px;
+        gap: 20px;
+        transition: right 0.4s ease;
+        border-left: 1px solid rgba(0, 240, 255, 0.2);
+    }
+
+    .nav-right.active {
+        right: 0;
+    }
+
+    .nav-right .menu {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-right .menu a {
+        font-size: 13px;
+        padding: 12px 20px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .hero {
+        display: none;
+    }
+
+    .planet-panel {
+        left: 10px;
+        right: 10px;
+        width: auto;
+        padding: 25px;
+        transform: translateY(-50%) translateX(-120%);
+    }
+
+    .planet-panel.active {
+        transform: translateY(-50%) translateX(0);
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-left {
+        padding: 15px 20px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .hero {
+        display: none;
+    }
+
+    .planet-panel {
+        left: 5px;
+        right: 5px;
+        padding: 20px;
+    }
+
+    .planet-panel h2 {
+        font-size: 20px;
+    }
+
+    .planet-panel .planet-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .planet-panel .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 15px;
+    }
+
+    .planet-panel .stat-value {
+        font-size: 14px;
+    }
+}
