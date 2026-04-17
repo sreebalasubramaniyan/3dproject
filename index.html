@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore the Solar System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="loading-screen" id="loading">
+        <h2>INITIALIZING</h2>
+        <div class="loader"></div>
+    </div>
+
+    <nav class="nav">
+        <div class="nav-left">
+            <div class="logo" onclick="focusOnPlanet('sun')">SOLAR<span>.</span>SYS</div>
+        </div>
+        <div class="menu nav-right">
+            <a href="#" onclick="focusOnPlanet('mercury')" class="planet-nav-item" data-planet="mercury">Mercury</a>
+            <a href="#" onclick="focusOnPlanet('venus')" class="planet-nav-item" data-planet="venus">Venus</a>
+            <a href="#" onclick="focusOnPlanet('earth')" class="planet-nav-item" data-planet="earth">Earth</a>
+            <a href="#" onclick="focusOnPlanet('mars')" class="planet-nav-item" data-planet="mars">Mars</a>
+            <a href="#" onclick="focusOnPlanet('jupiter')" class="planet-nav-item" data-planet="jupiter">Jupiter</a>
+            <a href="#" onclick="focusOnPlanet('saturn')" class="planet-nav-item" data-planet="saturn">Saturn</a>
+            <a href="#" onclick="focusOnPlanet('uranus')" class="planet-nav-item" data-planet="uranus">Uranus</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <p class="subtitle">Welcome to the cosmos</p>
+        <h1>Explore the<br>Solar System</h1>
+        <p>Journey through our cosmic neighborhood and discover the wonders of each planet.</p>
+        <a href="#" class="btn">Begin Tour</a>
+    </section>
+
+    <div class="planet-panel" id="planetPanel">
+        <button class="close-btn" id="closeBtn">×</button>
+        <div class="planet-icon" id="panelIcon"></div>
+        <h2 id="planetName">Earth</h2>
+        <p class="type" id="planetType">Terrestrial Planet</p>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="planetDistance">149.6M</div>
+                <div class="stat-label">Distance</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="planetDiameter">12,742</div>
+                <div class="stat-label">Diameter</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="planetOrbit">365</div>
+                <div class="stat-label">Orbit Days</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="planetMoons">1</div>
+                <div class="stat-label">Moons</div>
+            </div>
+        </div>
+        <p class="description" id="planetDesc">Our home planet, the only known world with liquid water on its surface.</p>
+    </div>
+
+    <div class="scroll-indicator">
+        <div class="mouse"></div>
+        <span>Scroll</span>
+    </div>
+
+    <div class="tooltip" id="tooltip">Click to explore</div>
+
+    <div id="canvas-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
