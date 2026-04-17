@@ -109,7 +109,7 @@ camera.position.set(30, 40, 120);
 controls.target.set(0, 0, 0);
 
 // Ambient light (dimmer for contrast)
-const ambientLight = new THREE.AmbientLight(0x1a1a3a, 0.4);
+const ambientLight = new THREE.AmbientLight(0x1a1a3a, 0.8);
 scene.add(ambientLight);
 
 // Sun point light (strong)
@@ -126,7 +126,7 @@ scene.add(secondaryLight);
 // Background stars with better visuals
 function createStars() {
     const starsGeometry = new THREE.BufferGeometry();
-    const starsCount = 15000;
+    const starsCount = 3000;
     const posArray = new Float32Array(starsCount * 3);
     const colorArray = new Float32Array(starsCount * 3);
     const sizeArray = new Float32Array(starsCount);
@@ -170,7 +170,7 @@ function createStars() {
     scene.add(stars);
 
     const nebulaGeometry = new THREE.BufferGeometry();
-    const nebulaCount = 2000;
+    const nebulaCount = 500;
     const nebulaPosArray = new Float32Array(nebulaCount * 3);
 
     for (let i = 0; i < nebulaCount * 3; i++) {
@@ -200,10 +200,10 @@ function createPlanet(data, size, hasRings = false, ringInner = 0, ringOuter = 0
     const geometry = new THREE.SphereGeometry(size, 64, 64);
     const material = new THREE.MeshStandardMaterial({
         color: data.color,
-        roughness: 0.7,
-        metalness: 0.2,
+        roughness: 0.5,
+        metalness: 0.3,
         emissive: data.emissive || data.color,
-        emissiveIntensity: 0.05
+        emissiveIntensity: 0.4
     });
 
     const planet = new THREE.Mesh(geometry, material);
@@ -211,25 +211,15 @@ function createPlanet(data, size, hasRings = false, ringInner = 0, ringOuter = 0
     planet.receiveShadow = true;
     group.add(planet);
 
-    const glowGeometry = new THREE.SphereGeometry(size * 1.08, 32, 32);
+    const glowGeometry = new THREE.SphereGeometry(size * 1.1, 32, 32);
     const glowMaterial = new THREE.MeshBasicMaterial({
         color: data.color,
         transparent: true,
-        opacity: 0.15,
+        opacity: 0.2,
         side: THREE.BackSide
     });
     const glow = new THREE.Mesh(glowGeometry, glowMaterial);
     group.add(glow);
-
-    const outerGlowGeometry = new THREE.SphereGeometry(size * 1.15, 32, 32);
-    const outerGlowMaterial = new THREE.MeshBasicMaterial({
-        color: data.color,
-        transparent: true,
-        opacity: 0.05,
-        side: THREE.BackSide
-    });
-    const outerGlow = new THREE.Mesh(outerGlowGeometry, outerGlowMaterial);
-    group.add(outerGlow);
 
     if (hasRings) {
         const ringGroup = new THREE.Group();
@@ -302,29 +292,21 @@ planetConfigs.forEach(config => {
 
     if (config.isSun) {
         const sunMaterial = new THREE.MeshBasicMaterial({
-            color: 0xffaa00,
+            color: 0xffcc44,
             transparent: true,
-            opacity: 0.9
+            opacity: 1
         });
         planet.material = sunMaterial;
 
-        const glowGeometry = new THREE.SphereGeometry(config.size * 1.2, 32, 32);
+        // Subtle outer glow
+        const glowGeometry = new THREE.SphereGeometry(config.size * 1.1, 32, 32);
         const glowMaterial = new THREE.MeshBasicMaterial({
-            color: 0xff6600,
+            color: 0xffaa00,
             transparent: true,
-            opacity: 0.3
+            opacity: 0.2
         });
         const glow = new THREE.Mesh(glowGeometry, glowMaterial);
         group.add(glow);
-
-        const coronaGeometry = new THREE.SphereGeometry(config.size * 1.5, 32, 32);
-        const coronaMaterial = new THREE.MeshBasicMaterial({
-            color: 0xff4400,
-            transparent: true,
-            opacity: 0.1
-        });
-        const corona = new THREE.Mesh(coronaGeometry, coronaMaterial);
-        group.add(corona);
     }
 
     scene.add(group);
@@ -337,6 +319,34 @@ planetConfigs.forEach(config => {
         orbitSpeed: config.isSun ? 0 : (0.0001 + Math.random() * 0.0002),
         orbitAngle: Math.random() * Math.PI * 2
     });
+});
+
+// Create orbital path lines
+function createOrbitPath(radius) {
+    const segments = 128;
+    const points = [];
+    for (let i = 0; i <= segments; i++) {
+        const angle = (i / segments) * Math.PI * 2;
+        points.push(new THREE.Vector3(
+            Math.cos(angle) * radius,
+            0,
+            Math.sin(angle) * radius
+        ));
+    }
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    const material = new THREE.LineBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.15
+    });
+    return new THREE.Line(geometry, material);
+}
+
+// Add orbit paths for each planet
+planetConfigs.forEach(config => {
+    if (config.isSun) return;
+    const orbitPath = createOrbitPath(config.x);
+    scene.add(orbitPath);
 });
 
 // Load GLB models
@@ -418,7 +428,8 @@ function focusOnPlanet(planetKey) {
     const targetPos = new THREE.Vector3();
     planet.group.getWorldPosition(targetPos);
 
-    const distance = planet.config.size * 8 + 20;
+    // Get much closer to the planet
+    const distance = planet.config.size * 2 + 5;
     targetCameraPosition.set(
         targetPos.x + distance * 0.7,
         targetPos.y + distance * 0.4,
@@ -507,6 +518,75 @@ document.addEventListener('mousemove', (event) => {
 
     tooltip.style.left = (event.clientX + 15) + 'px';
     tooltip.style.top = (event.clientY - 10) + 'px';
+});
+
+// Touch handler for mobile
+document.addEventListener('touchstart', (event) => {
+    if (event.target.closest('.planet-panel') || event.target.closest('.nav')) return;
+    if (event.target.closest('.menu-toggle')) return;
+
+    const touch = event.touches[0];
+    mouse.x = (touch.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(touch.clientY / window.innerHeight) * 2 + 1;
+
+    raycaster.setFromCamera(mouse, camera);
+
+    const clickTargets = planets.map(p => p.planet);
+    const glbModels = ['marsModel', 'jupiterModel'];
+    glbModels.forEach(modelName => {
+        if (window[modelName]) {
+            window[modelName].traverse(child => {
+                if (child.isMesh) clickTargets.push(child);
+            });
+        }
+    });
+    const intersects = raycaster.intersectObjects(clickTargets);
+
+    if (intersects.length > 0) {
+        let clicked = planets.find(p => p.planet === intersects[0].object);
+
+        if (!clicked) {
+            for (const modelName of glbModels) {
+                if (window[modelName]) {
+                    let isMatch = false;
+                    window[modelName].traverse(child => {
+                        if (child === intersects[0].object) isMatch = true;
+                    });
+                    if (isMatch) {
+                        const key = modelName.replace('Model', '');
+                        const planetKey = key === 'saturn' ? 'saturn' : key;
+                        const config = planetConfigs.find(c => c.key === planetKey);
+                        clicked = { config: { key: planetKey, size: config ? config.size : 3 }, group: window[modelName] };
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (clicked) {
+            const targetPos = new THREE.Vector3();
+            clicked.group.getWorldPosition(targetPos);
+
+            const distance = clicked.config.size * 2 + 5;
+            targetCameraPosition.set(
+                targetPos.x + distance * 0.7,
+                targetPos.y + distance * 0.4,
+                targetPos.z + distance
+            );
+            targetLookAt.copy(targetPos);
+
+            isTransitioning = true;
+            selectedPlanet = clicked;
+            currentFocusedPlanet = clicked;
+            showPanel(clicked.config.key);
+
+            // Close mobile menu if open
+            if (navRight.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                navRight.classList.remove('active');
+            }
+        }
+    }
 });
 
 // Click handler
@@ -637,15 +717,19 @@ function animate() {
     // Sun also rotates
     const sun = planets[0];
     if (sun && sun.planet) {
-        sun.planet.rotation.y += 0.004;
-        sun.planet.rotation.x = 0.02;
+        sun.planet.rotation.y += 0.002;
+        sun.planet.rotation.x = 0.01;
 
-        sun.group.children.forEach((child, idx) => {
-            if (child !== sun.planet) {
-                const pulse = 1 + Math.sin(time * 1.5 + idx * 0.5) * 0.1;
-                child.scale.setScalar(pulse);
-            }
-        });
+        // Subtle pulsing corona
+        if (sun.group.children.length > 1) {
+            const time = Date.now() * 0.0005;
+            sun.group.children.forEach((child, idx) => {
+                if (idx > 0) {
+                    const pulse = 1 + Math.sin(time + idx * 0.3) * 0.05;
+                    child.scale.setScalar(pulse);
+                }
+            });
+        }
     }
 
     // Hover detection
